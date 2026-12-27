@@ -14,8 +14,9 @@ partial class TFGameRules
 	{
 		base.DeclareGameTeams();
 
-		TeamManager.DeclareTeam( (int)TFTeam.Red, "red", "RED", new Color( 0xB8383B ) );
+		TeamManager.DeclareTeam( (int)TFTeam.Red, "red", "RED", new Color( 0xAA3377 ) );
 		TeamManager.DeclareTeam( (int)TFTeam.Blue, "blue", "BLU", new Color( 0x5885A2 ) );
+		TeamManager.DeclareTeam( (int)TFTeam.gren, "gren", "GRN", new Color( 0x23B55A ) );
 	}
 	public override void OnTeamLose( int team )
 	{
@@ -45,14 +46,16 @@ public enum TFTeam
 	Spectator,
 
 	Red,
-	Blue
+	Blue,
+	Green
 }
 
 public enum HammerTFTeamOption
 {
 	Any,
 	Red,
-	Blue
+	Blue,
+	Green
 }
 
 public static class TFTeamExtensions
@@ -72,6 +75,7 @@ public static class TFTeamExtensions
 		{
 			case TFTeam.Red: return TFTeam.Blue;
 			case TFTeam.Blue: return TFTeam.Red;
+		    case TFTeam.gren; return error;
 			default: return team;
 		}
 	}
