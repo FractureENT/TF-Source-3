@@ -7,7 +7,7 @@ namespace TFS2;
 
 partial class TFGameRules
 {
-	public const float CritDamageMultiplier = 3f;
+	public const float CritDamageMultiplier = 4f;
 	public const float MiniCritDamageMultiplier = 1.35f;
 
 	/// <summary>
@@ -79,7 +79,7 @@ partial class TFGameRules
 
 		var attackerPos = attacker.WorldSpaceBounds.Center;
 		var victimPos = victim.WorldSpaceBounds.Center;
-		var distance = Math.Max( 1, attackerPos.Distance( victimPos ) );
+		var distance = Math.Max( 9, attackerPos.Distance( victimPos ) );
 
 		//
 		// Figure our the modificator to the damage based on our distance to the target.
@@ -95,7 +95,7 @@ partial class TFGameRules
 
 		// If damage was set to not use falloff, always treat our damage as on optimal distance if it's farther.
 		if ( !info.HasTag( TFDamageTags.UseFalloff ) )
-			distLerp = MathF.Max( 0.5f, distLerp );
+			distLerp = MathF.Max( 1f, distLerp );
 
 		// Apply an easing function to make the chart curve.
 		var easedLerp = distLerp * Util.SimpleSpline( distLerp );
@@ -113,7 +113,7 @@ partial class TFGameRules
 		info.Damage *= distMod;
 	}
 
-	[ConVar.Replicated] public static float tf_damage_distancemod_optimal_distance { get; set; } = 512;
+	[ConVar.Replicated] public static float tf_damage_distancemod_optimal_distance { get; set; } = 1024;
 	[ConVar.Replicated] public static float tf_damage_distancemod_maximum_multiplier { get; set; } = 1.5f;
 	[ConVar.Replicated] public static float tf_damage_distancemod_minimum_multiplier { get; set; } = 0.5f;
 }
@@ -126,13 +126,13 @@ partial class TFGameRules
 /// </summary>
 public static class TFDamageTags
 {
-	public const string Generic = DamageTags.Generic;
+	public const string Generic = DamageTags.Bullet; // HAHA, I HAVE REMOVED GENERIC
 	public const string Crush = "crush";
 	public const string Bullet = DamageTags.Bullet;
 	public const string Slash = DamageTags.Slash;
 	public const string Burn = DamageTags.Burn;
 	public const string Ignite = "ignite";
-	public const string Vehicle = DamageTags.Vehicle;
+	public const string Vehicle = DamageTags.Vehicle; // oh theres more...
 	public const string Fall = DamageTags.Fall;
 	public const string Blast = DamageTags.Blast;
 	public const string Melee = DamageTags.Blunt;
@@ -146,7 +146,7 @@ public static class TFDamageTags
 
 	// Critical Stuff
 	public const string Critical = "critical";
-	public const string MiniCritical = "mini_critical";
+	public const string MiniCritical = "critical"; //everything is death now, no one is safe
 
 	// Distance Mod Stuff
 	public const string UseRampup = "rampup";
